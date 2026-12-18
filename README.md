@@ -8,9 +8,17 @@ The host should keep each caller's actions within their permitted state and stor
 
 ```mermaid
 flowchart LR
-    App["Synthetic approval service"] --> Cases["Allowed and denied operations"]
-    Cases --> State["Check stored state"]
-    State --> Result["Three consistency failures"]
+    Rule(["Approval state"]) --- Allow["Permitted action"]
+    Rule --- Deny["Denied action"]
+    Allow --> State["Check reply and stored state"]
+    Deny --> State
+    State --> Result["Three inconsistencies recorded"]
+    class Rule boundary
+    class Allow normal
+    class Deny denied
+    classDef boundary fill:#e0e7ff,stroke:#4f46e5,color:#111827,stroke-width:2px
+    classDef normal fill:#dcfce7,stroke:#15803d,color:#14532d,stroke-width:2px
+    classDef denied fill:#fce7f3,stroke:#be185d,color:#831843,stroke-width:2px
 ```
 
 ## What I verified
