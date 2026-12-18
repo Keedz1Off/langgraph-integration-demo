@@ -4,7 +4,9 @@ Stefan Somin's case study of a synthetic application built around LangGraph.
 
 **Expected behavior.** The host keeps each user's operations within their authorized state.
 
-**Recorded result.** The experiments found three consistency failures in the host application. The comparison covered allowed and denied operations and checked the resulting state using synthetic data.
+**My work.** I ran allowed and denied operations against a synthetic host and checked its resulting state.
+
+**Recorded result.** The checks found three state consistency failures in the host application.
 
 ```mermaid
 flowchart LR
